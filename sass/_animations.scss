@@ -1,0 +1,58 @@
+// *** Scale X ***
+@keyframes scale-x {
+	to {
+		transform: scaleX(1);
+	}
+}
+// *** End of Scale X ***
+
+// *** Arrow Levitation ***
+@keyframes arrowLevitation {
+	0% {
+		transform: translateY(0);
+	}
+
+	50% {
+		transform: translateY(30%);
+	}
+
+	100% {
+		transform: translateY(0);
+	}
+}
+// *** End of Arrow Levitation ***
+
+// *** Flash ***
+@keyframes flash {
+	to {
+		background-color: transparent;
+		background-image: linear-gradient(#fff, #fff);
+		z-index: 999;
+	}
+
+	from {
+		background-color: transparent;
+		background-image: linear-gradient(
+			rgb(254, 254, 135),
+			rgb(254, 254, 135)
+		);
+
+		z-index: 999;
+	}
+}
+// *** End of Flash ***
+
+// *** Smile Heading ***
+@keyframes smile-heading {
+	0%,
+	100% {
+		opacity: 0;
+		transform: translate(-50%, -50%) scale(0);
+	}
+
+	50% {
+		opacity: 1;
+		transform: translate(-50%, -50%) scale(10);
+	}
+}
+// *** End of Smile Heading ***

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<!-- Description -->
+		<meta name="description" content="" />
+		<meta name="author" content="Web.Animations.And.Effects" />
+		<!-- End of Description -->
+
+		<!-- Open Graph -->
+		<meta property="og:title" content="" />
+		<meta property="og:description" content="" />
+		<meta property="og:type" content="website" />
+		<!-- End of Open Graph -->
+
+		<!-- Font Avesome Icons -->
+		<script
+			src="https://kit.fontawesome.com/3749010148.js"
+			crossorigin="anonymous"
+		></script>
+		<!-- End of Font Avesome Icons -->
+
+		<title>CSS Art Camera with Animations</title>
+		<link rel="stylesheet" href="css/style.css" />
+	</head>
+	<body id="body">
+		<!-- Camera Container -->
+		<div class="container" id="container">
+			<h1 class="camera__heading">
+				<span class="camera__heading-big">Please Cheeeese !</span>
+				<br />
+				<span class="camera__heading-small">"Smile Pleaaaaaaase!"</span>
+				<span
+					class="camera__heading--arrow-bottom"
+					id="arrow"
+					aria-hidden="true"
+					><i class="fa-solid fa-arrow-down"></i>
+				</span>
+			</h1>
+
+			<div class="camera" id="camera" aria-hidden="true">
+				<div class="camera__lens">
+					<div class="camera__lens--inner">
+						<div class="camera__lens--inner-2"></div>
+					</div>
+				</div>
+
+				<div class="camera__flash"></div>
+				<div class="camera__btn" id="btn"></div>
+			</div>
+		</div>
+		<!-- End of Camera Container -->
+
+		<!-- Smile | Analysis Headings -->
+		<h2 class="smile__heading" id="smile">Smile</h2>
+
+		<h3 class="analysis__heading" id="analyzing" data-text="Analyzing...">
+			Analyzing...
+		</h3>
+		<!-- End of Smile | Analysis Headings -->
+
+		<!-- Lightbox -->
+		<div class="lightbox" id="lightbox">
+			<img
+				src="./meme ugly face.jpg"
+				alt="Meme Ugly face"
+				class="lightbox__image"
+				id="lightbox-image"
+			/>
+		</div>
+		<!-- End of Lightbox -->
+
+		<!-- Sentences -->
+		<ul class="sentences">
+			<li class="sentences__1"></li>
+			<li class="sentences__2"></li>
+			<li class="sentences__3"></li>
+		</ul>
+		<!-- End of Sentences -->
+
+		<!-- Accept | Retake Buttons -->
+		<div class="container__buttons">
+			<button
+				type="button"
+				class="container__buttons-btn container__buttons-btn-01"
+				id="accept-button"
+			>
+				Accept
+			</button>
+			<button
+				type="button"
+				class="container__buttons-btn container__buttons-btn-02"
+				id="retake-button"
+			>
+				Retake
+			</button>
+		</div>
+		<!-- End of Accept | Retake Buttons -->
+
+		<!-- Accept | Retake | Final - Messages -->
+		<p class="accept__photo" id="accept-photo"></p>
+		<p class="retake__photo" id="retake-photo"></p>
+
+		<p class="final__message" id="final-message"></p>
+		<!-- End of Accept | Retake | Final - Messages -->
+
+		<!-- SR Only -->
+		<div class="sr-only"></div>
+		<!-- End of SR Only -->
+
+		<!-- GSAP -->
+		<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+		<script
+			src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/TextPlugin.min.js"
+			integrity="sha512-8BkFnMa5pqmphA7XoSbkjP2qX7Gqlkel2C+p1g1AH1tW4cBJs2tumC0Zn9eNRBOKbe3dW9OtbYh/vpkGuZNTMw=="
+			crossorigin="anonymous"
+			referrerpolicy="no-referrer"
+		></script>
+		<!-- End of GSAP -->
+		<script src="./js/script.js"></script>
+	</body>
+</html>

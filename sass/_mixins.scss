@@ -1,0 +1,16 @@
+// *** Position Center ***
+@mixin position-center {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+// *** End of Position Center ***
+
+// *** Flex Center ***
+@mixin flex-center {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+// *** End of Flex Center ***

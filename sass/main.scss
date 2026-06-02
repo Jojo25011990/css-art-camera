@@ -1,0 +1,435 @@
+@forward "./reset";
+@use "./variables" as *;
+@use "./mixins" as *;
+@forward "./animations";
+
+// *** HTML | Body ***
+html {
+	@media (max-width: 680px) {
+		font-size: 50%;
+	}
+}
+
+body {
+	position: relative;
+
+	transform-style: preserve-3d;
+	perspective: 100rem;
+
+	min-height: 100dvh;
+
+	padding-inline: 2rem;
+
+	background:
+		linear-gradient($bg-overlay-primary, $bg-overlay-primary),
+		url("../glenn-carstens-peters-ZWD3Dx6aUJg-unsplash.jpg") no-repeat
+			center center;
+	background-size: cover;
+
+	overflow-x: hidden;
+
+	@include flex-center;
+}
+// *** End of HTML | Body ***
+
+// *** Container ***
+.container {
+	position: relative;
+
+	width: 90vw;
+	height: 90vh;
+
+	display: flex;
+	flex-direction: column;
+	justify-content: space-around;
+	align-items: center;
+}
+// *** End of Container ***
+
+// *** Camera Heading ***
+.camera__heading {
+	position: relative;
+
+	color: #00897b;
+
+	text-align: center;
+	text-shadow:
+		0 0.1rem 0 #00695c,
+		0 0.2rem 0 #00695c,
+		0 0.3rem 0 #00695c;
+
+	&-big {
+		font: {
+			size: 6rem;
+			family: verdana;
+		}
+
+		@media (max-width: 545px) {
+			font-size: 4.5rem;
+		}
+
+		@media (max-width: 410px) {
+			font-size: 4rem;
+		}
+	}
+
+	&-small {
+		color: #c0c0c0;
+
+		font: {
+			size: 2.5rem;
+			style: italic;
+		}
+
+		text-shadow: 0 0.1rem 0 $color-white;
+	}
+
+	&--arrow-bottom {
+		position: absolute;
+		bottom: -80%;
+		left: 33.7%;
+
+		font-size: 4rem;
+
+		opacity: 1;
+
+		transition: all 0.5s ease;
+
+		animation: arrowLevitation 1.5s linear infinite;
+	}
+}
+// *** End of Camera Heading ***
+
+.camera {
+	position: relative;
+	transform: scale(1);
+	z-index: 10;
+
+	width: 25rem;
+	height: 18rem;
+
+	background-color: #d6d6d6;
+
+	border-radius: 1.5rem;
+
+	box-shadow: 0 1rem 1.5rem -0.8rem $color-black;
+
+	transition: all 0.5s ease;
+
+	cursor: pointer;
+
+	@include flex-center;
+
+	&:hover {
+		transform: scale(1.2);
+	}
+
+	&__lens {
+		width: 70%;
+		height: 98%;
+		transform: scale(0.75);
+
+		background-color: $color-white;
+
+		border-radius: 50%;
+
+		box-shadow: 0 0.8rem 0 0 #c0c0c0;
+
+		@include flex-center;
+
+		&--inner {
+			width: 80%;
+			height: 80%;
+
+			background-color: #00695c;
+
+			border-radius: 50%;
+
+			@include flex-center;
+
+			&-2 {
+				position: absolute;
+
+				border-radius: 50%;
+
+				border-top: 4rem solid #00897b;
+				border-right: 4rem solid #4db6ac;
+				border-bottom: 4rem solid #80cbc4;
+				border-left: 4rem solid #26a69a;
+			}
+		}
+	}
+
+	&__flash {
+		position: absolute;
+		top: 2rem;
+		right: 2rem;
+		z-index: 999;
+
+		width: 2rem;
+		height: 2rem;
+
+		background-color: #f5f5f5;
+
+		border-radius: 50%;
+
+		box-shadow: 0 0.4rem 0 0 #c0c0c0;
+	}
+
+	&__btn {
+		position: absolute;
+		top: -0.7rem;
+		left: 2.3rem;
+
+		width: 3.4rem;
+		height: 0.72rem;
+
+		background-color: #00695c;
+
+		border-radius: 0.4rem;
+
+		transition: all 0.5s ease;
+	}
+}
+
+.smile__heading {
+	position: absolute;
+	top: 45%;
+	left: 50%;
+	transform: translate(-50%, -50%) scale(0);
+	opacity: 0;
+
+	color: #00897b;
+
+	font: {
+		size: 4rem;
+		family: verdana;
+	}
+}
+.analysis__heading {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translateX(-50%) translateY(-50%);
+
+	color: #636161;
+
+	opacity: 0;
+
+	font: {
+		size: clamp(5rem, 7.5vw, 10rem);
+		family: verdana;
+	}
+
+	&::before {
+		content: attr(data-text);
+
+		position: absolute;
+		top: 0;
+		left: 0;
+
+		color: white;
+
+		width: 0;
+
+		transition: all 2s ease-out;
+		transition-delay: 0.5s;
+
+		overflow: hidden;
+	}
+
+	&.start::before {
+		width: 100%;
+	}
+}
+
+.lightbox {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 999;
+
+	width: 100%;
+	max-width: 60rem;
+
+	height: 100%;
+	max-height: 70rem;
+
+	border: 1rem solid white;
+
+	opacity: 0;
+	visibility: hidden;
+
+	overflow: hidden;
+
+	&__image {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.sentences {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 1500;
+
+	width: 100%;
+	max-width: 60rem;
+	height: 100%;
+	max-height: 18.3rem;
+
+	color: white;
+
+	font: {
+		family: Verdana;
+		size: clamp(2.5rem, 3.5vw, 4.5rem);
+	}
+
+	& > li {
+		text-align: center;
+
+		list-style: none;
+
+		margin-top: 1rem;
+
+		&:first-child {
+			margin-top: 0;
+		}
+	}
+}
+
+.container__buttons {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 1500;
+
+	&-btn {
+		font-size: 2rem;
+		font-weight: 500;
+		font-family: Verdana, Geneva, sans-serif;
+		text-transform: uppercase;
+
+		padding: 1.6rem 3.6rem;
+
+		background-color: $color-white;
+
+		cursor: pointer;
+
+		transition: background-color 0.35s ease-out;
+
+		border: 0;
+		outline: 0;
+
+		opacity: 0;
+		visibility: hidden;
+
+		transform: translateY(15rem);
+	}
+
+	&-btn-01 {
+		margin-right: 2rem;
+	}
+	&-btn-01:hover {
+		background-color: #0ebda8;
+	}
+
+	&-btn-02:hover {
+		background-color: #ad1515;
+	}
+}
+
+.accept__photo,
+.retake__photo {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 1600;
+
+	width: 100%;
+	text-align: center;
+
+	font-family: Verdana, Geneva, sans-serif;
+	font-size: clamp(2rem, 3.5vw, 4.5rem);
+
+	color: white;
+}
+
+.final__message {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 1600;
+
+	color: white;
+
+	font-size: clamp(2rem, 3.5vw, 4.5rem);
+	font-weight: bold;
+	font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+
+	&::before {
+		content: "";
+		position: absolute;
+		bottom: -0.2rem;
+		left: 0;
+		transform: scaleX(0);
+		transform-origin: left;
+
+		width: 100%;
+		height: 0.2rem;
+
+		background-color: white;
+	}
+
+	&.scale-x::before {
+		animation: scale-x 0.35s 0.5s ease-out forwards;
+	}
+
+	& > span {
+		transform: scale(10);
+		display: inline-block;
+		opacity: 0;
+		visibility: hidden;
+
+		&:nth-child(6),
+		&:nth-child(10),
+		&:nth-child(16) {
+			margin-right: 1.25rem;
+		}
+	}
+}
+
+// *** Version 01 ***
+// *** JS  click event classes ***
+.fade-out {
+	opacity: 0;
+	visibility: hidden;
+}
+
+.active {
+	top: 0;
+	background-color: transparent;
+}
+
+.move {
+	left: 30.9%;
+}
+
+.smile {
+	// opacity: 1;
+	// transform: translate(-50%, -50%) scale(50);
+
+	animation: smile-heading 2s ease-in-out;
+}
+
+.flash {
+	animation: flash 0.1s ease-in-out;
+}
+// *** End of Version 01 ***
