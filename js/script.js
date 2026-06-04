@@ -2,6 +2,7 @@
 
 gsap.registerPlugin(TextPlugin);
 
+// *** Select Elements ***
 const body = document.getElementById("body");
 const container = document.getElementById("container");
 const camera = document.getElementById("camera");
@@ -21,9 +22,9 @@ const retakeButton = document.getElementById("retake-button");
 const acceptPhotoMessage = document.getElementById("accept-photo");
 const retakePhotoMessage = document.getElementById("retake-photo");
 const finalMessage = document.getElementById("final-message");
+// *** End of Select Elements ***
 
-console.log(acceptButton, retakeButton);
-
+// *** First short | Accept | Retake Sentences ***
 const shortSentences = [
 	"Analysis complete.",
 	"Was this expected?",
@@ -36,8 +37,11 @@ const retakeSentences = [
 	"Retake request rejected.",
 	"Current face already optimized.",
 ];
+// *** End of First short | Accept | Retake Sentences ***
 
-// *** Version 02 - Camera | Smile | Flash | Loader | Modal ***
+// *** Version 02 - Advanced ***
+
+// *** Final Message Function ***
 const finalMessageFunction = () => {
 	const finalMessageSentence = "Thanks for using Camera.";
 
@@ -55,7 +59,6 @@ const finalMessageFunction = () => {
 
 		finalMessageSpansTimeline
 			.to(finalMessageSpans, {
-				// y: 0,
 				scale: 0,
 				autoAlpha: 1,
 				stagger: 0.05,
@@ -73,7 +76,9 @@ const finalMessageFunction = () => {
 
 	finalMessageSpansFunction();
 };
+// *** End of Final Message Function ***
 
+// *** Accept Sentences Function ***
 const acceptSentencesFunction = () => {
 	const acceptTimeline = gsap.timeline().delay(1);
 	acceptTimeline
@@ -112,7 +117,9 @@ const acceptSentencesFunction = () => {
 
 	return acceptTimeline;
 };
+// *** End of Accept Sentences Function ***
 
+// *** Accept Sentences Function ***
 const retakeSentencesFunction = () => {
 	const retakeTimeline = gsap.timeline().delay(1);
 	retakeTimeline
@@ -151,7 +158,9 @@ const retakeSentencesFunction = () => {
 
 	return retakeTimeline;
 };
+// *** End of Accept Sentences Function ***
 
+// *** Handle Buttons Function ***
 const handleClickButtons = (e) => {
 	const clickedButton = e.currentTarget;
 	const buttonsTimeline = gsap.timeline();
@@ -168,8 +177,6 @@ const handleClickButtons = (e) => {
 			"+=0.25",
 		);
 	});
-
-	const finalMessageDelay = 3000;
 
 	if (clickedButton.id === acceptButton.id) {
 		const acceptTimeline = acceptSentencesFunction();
@@ -202,9 +209,9 @@ const buttonsFunction = () => {
 		);
 	});
 };
+// *** End of Handle Buttons Function ***
 
-// buttonsFunction();
-
+// *** First Sentences Funtion ***
 const sentencesFunction = () => {
 	const sentencesTimeline = gsap.timeline();
 
@@ -230,7 +237,9 @@ const sentencesFunction = () => {
 		);
 	});
 };
+// *** End of First Sentences Funtion ***
 
+// *** Camera Init ***
 const cameraInit = function () {
 	const cameraTimeline = gsap.timeline();
 
@@ -293,10 +302,14 @@ const cameraInit = function () {
 		.add(() => sentencesFunction())
 		.add(() => buttonsFunction());
 };
+// *** End of Camera Init ***
 
+// *** ADD | REMOVE Classes ***
 const arrowAddClass = () => arrow.classList.add("move");
 const arrowRemoveClass = () => arrow.classList.remove("move");
+// *** End of ADD | REMOVE Classes ***
 
+// *** Event Listeners ***
 camera.addEventListener("click", cameraInit);
 camera.addEventListener("mouseenter", arrowAddClass);
 camera.addEventListener("mouseleave", arrowRemoveClass);
@@ -304,10 +317,10 @@ camera.addEventListener("mouseleave", arrowRemoveClass);
 containerButtons.forEach((btn) => {
 	btn.addEventListener("click", handleClickButtons);
 });
+// *** End of Event Listeners ***
+// *** End of Version 02 - Advanced ***
 
-// *** End of Version 02 - Camera | Smile | Flash | Loader | Modal ***
-
-// *** Version 01 - Camera | Smile | Flash ***
+// *** Version 01 - Basic ***
 // camera.addEventListener("click", () => {
 // 	btn.classList.add("active");
 // 	smile.classList.add("smile");
@@ -339,4 +352,4 @@ containerButtons.forEach((btn) => {
 // 		body.classList.remove("flash");
 // 	}, 2000);
 // }
-// *** End of Version 01 - Camera | Smile | Flash ***
+// *** End of Version 01 - Basic ***

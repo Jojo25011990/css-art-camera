@@ -5,13 +5,22 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 		<!-- Description -->
-		<meta name="description" content="" />
+		<meta
+			name="description"
+			content="CSS Art, CSS Camera, GSAP Animation, HTML CSS JavaScript Project, Interactive Animation, Frontend Project, Web Animation."
+		/>
 		<meta name="author" content="Web.Animations.And.Effects" />
 		<!-- End of Description -->
 
 		<!-- Open Graph -->
-		<meta property="og:title" content="" />
-		<meta property="og:description" content="" />
+		<meta
+			property="og:title"
+			content="CSS Art Camera with GSAP Animations"
+		/>
+		<meta
+			property="og:description"
+			content="A playful CSS Art Camera experience with GSAP animations, funny analysis messages and interactive user choices."
+		/>
 		<meta property="og:type" content="website" />
 		<!-- End of Open Graph -->
 
@@ -19,11 +28,12 @@
 		<script
 			src="https://kit.fontawesome.com/3749010148.js"
 			crossorigin="anonymous"
+			defer
 		></script>
 		<!-- End of Font Avesome Icons -->
 
-		<title>CSS Art Camera with Animations</title>
-		<link rel="stylesheet" href="css/style.css" />
+		<title>CSS Art Camera Animation | HTML, SCSS, JavaScript & GSAP</title>
+		<link rel="stylesheet" href="./css/style.css" />
 	</head>
 	<body id="body">
 		<!-- Camera Container -->
@@ -68,15 +78,22 @@
 				alt="Meme Ugly face"
 				class="lightbox__image"
 				id="lightbox-image"
+				loading="lazy"
 			/>
 		</div>
 		<!-- End of Lightbox -->
 
 		<!-- Sentences -->
-		<ul class="sentences">
+		<ul class="sentences" aria-hidden="true">
 			<li class="sentences__1"></li>
 			<li class="sentences__2"></li>
 			<li class="sentences__3"></li>
+		</ul>
+
+		<ul class="sr-only">
+			<li>Analysis complete.</li>
+			<li>Was this expected?</li>
+			<li>Do you accept this result?</li>
 		</ul>
 		<!-- End of Sentences -->
 
@@ -86,6 +103,7 @@
 				type="button"
 				class="container__buttons-btn container__buttons-btn-01"
 				id="accept-button"
+				aria-label="Accept the photo result."
 			>
 				Accept
 			</button>
@@ -93,6 +111,7 @@
 				type="button"
 				class="container__buttons-btn container__buttons-btn-02"
 				id="retake-button"
+				aria-label="Request a photo retake."
 			>
 				Retake
 			</button>
@@ -106,9 +125,29 @@
 		<p class="final__message" id="final-message"></p>
 		<!-- End of Accept | Retake | Final - Messages -->
 
-		<!-- SR Only -->
-		<div class="sr-only"></div>
-		<!-- End of SR Only -->
+		<!-- Accept SR Only -->
+		<p class="sr-only">Result accepted.</p>
+		<p class="sr-only">You have accepted this reality.</p>
+		<!-- End of Accept SR Only -->
+
+		<!-- Retake SR Only -->
+		<p class="sr-only">Retake request rejected.</p>
+		<p class="sr-only">Current face already optimized.</p>
+		<!-- End of Retake SR Only -->
+
+		<!-- Final Message -->
+		<p class="sr-only">Thanks for using Camera.</p>
+		<!-- End of Final Message -->
+
+		<!-- SR Only | Description Scene -->
+		<p class="sr-only">
+			A decorative animated camera invites the user to smile for a virtual
+			photo. After the shutter activates, an analysis sequence evaluates
+			the captured image and presents a humorous result. Users may either
+			accept their fate or attempt a retake, although success is not
+			guaranteed.
+		</p>
+		<!-- End of SR Only | Description Scene -->
 
 		<!-- GSAP -->
 		<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>

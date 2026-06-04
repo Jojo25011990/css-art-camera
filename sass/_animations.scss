@@ -1,3 +1,5 @@
+@use "./variables" as *;
+
 // *** Scale X ***
 @keyframes scale-x {
 	to {
@@ -26,15 +28,15 @@
 @keyframes flash {
 	to {
 		background-color: transparent;
-		background-image: linear-gradient(#fff, #fff);
+		background-image: linear-gradient($color-white, $color-white);
 		z-index: 999;
 	}
 
 	from {
 		background-color: transparent;
 		background-image: linear-gradient(
-			rgb(254, 254, 135),
-			rgb(254, 254, 135)
+			$color-yellow-primary,
+			$color-yellow-primary
 		);
 
 		z-index: 999;
